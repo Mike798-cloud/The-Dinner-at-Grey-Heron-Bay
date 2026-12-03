@@ -1,0 +1,44 @@
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$prefix = 'http://localhost:8765/'
+$listener = New-Object System.Net.HttpListener
+$listener.Prefixes.Add($prefix)
+$listener.Start()
+Start-Process ($prefix + 'index.html')
+$mimes = @{
+  '.html' = 'text/html; charset=utf-8'
+  '.js'   = 'text/javascript; charset=utf-8'
+  '.css'  = 'text/css; charset=utf-8'
+  '.json' = 'application/json; charset=utf-8'
+  '.webp' = 'image/webp'
+  '.png'  = 'image/png'
+  '.jpg'  = 'image/jpeg'
+  '.jpeg' = 'image/jpeg'
+  '.svg'  = 'image/svg+xml'
+  '.ico'  = 'image/x-icon'
+  '.woff2' = 'font/woff2'
+  '.woff' = 'font/woff'
+}
+try {
+  while ($listener.IsListening) {
+    $ctx = $listener.GetContext()
+    $rel = [System.Uri]::UnescapeDataString($ctx.Request.Url.LocalPath.TrimStart('/'))
+    if ([string]::IsNullOrEmpty($rel)) { $rel = 'index.html' }
+    $path = [System.IO.Path]::GetFullPath((Join-Path $root $rel))
+    if (-not $path.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $path -PathType Leaf)) {
+      $ctx.Response.StatusCode = 404
+      $msg = [System.Text.Encoding]::UTF8.GetBytes('404 Not Found')
+      $ctx.Response.OutputStream.Write($msg, 0, $msg.Length)
+      $ctx.Response.Close()
+      continue
+    }
+    $ext = [System.IO.Path]::GetExtension($path).ToLower()
+    if ($mimes.ContainsKey($ext)) { $ctx.Response.ContentType = $mimes[$ext] } else { $ctx.Response.ContentType = 'application/octet-stream' }
+    $data = [System.IO.File]::ReadAllBytes($path)
+    $ctx.Response.ContentLength64 = $data.Length
+    $ctx.Response.OutputStream.Write($data, 0, $data.Length)
+    $ctx.Response.Close()
+  }
+} finally {
+  $listener.Stop()
+  $listener.Close()
+}
