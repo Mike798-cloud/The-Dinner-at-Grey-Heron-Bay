@@ -8,19 +8,54 @@ function get(id){return GH.state().puzzle[id]||JSON.parse(JSON.stringify(default
 function help(id){const n=GH.state().hint[id]||0;return `<div class="puzzle-help">${b('操作帮助 '+(Math.min(n,3))+'/3','hint',`data-id="${id}"`)} ${b('重置','puzzle-reset',`data-id="${id}"`)}${n?'<p role="status">'+hints[id][Math.min(n,3)-1]+'</p>':''}</div>`;}
 function render(id){let p=get(id),body='',s=GH.state();
 if(id==='P01'){
- body='<p>把四艘船移到形状相合的泊位。选择船，再向左或向右调换；泊位边缘与船尾的形状可以直接比较。</p>'+svg([0,2,3,1].map((v,i)=>{let x=15+i*155;return `<path d="M${x} 28h138v75h-138z" fill="#dce5e1" stroke="#5e7471"/><text x="${x+69}" y="55" text-anchor="middle">泊位${i+1}</text><path d="M${x+12} 72 ${v===0?'q55 -35 112 0':v===1?'h28v-20h28v20h28v-20h28':v===2?'l112 -20':'h32v-22h48v22h32'}" fill="none" stroke="#3c534d" stroke-width="4"/>`}).join('')+p.order.map((v,i)=>`<g transform="translate(${25+i*155},145)"><path d="M0 25Q55 -15 110 25L100 95H10Z" fill="#b9a17a" stroke="#66533c"/><path d="M15 75 ${v===0?'q40 -30 80 0':v===1?'h20v-15h20v15h20v-15h20':v===2?'l80 -20':'h20v-18h40v18h20'}" fill="none" stroke="#443f35" stroke-width="4"/><text x="55" y="125" text-anchor="middle">${labels[v]}</text></g>`).join(''));
+ body='<p>把四艘船移到形状相合的泊位。选择船，再向左或向右调换；泊位边缘与船尾的形状可以直接比较。</p>'+svg(
+  '<defs>'+
+  '<pattern id="p01board" patternUnits="userSpaceOnUse" width="180" height="180"><image href="assets/tex_wood.webp" width="180" height="180"/></pattern>'+
+  '<pattern id="p01boat" patternUnits="userSpaceOnUse" width="120" height="120"><image href="assets/tex_wood.webp" width="120" height="120"/></pattern>'+
+  '</defs>'+
+  '<rect x="0" y="0" width="640" height="300" fill="url(#p01board)"/>'+
+  '<rect x="0" y="0" width="640" height="300" fill="#3a2c1c" opacity=".42"/>'+
+  [0,2,3,1].map((v,i)=>{let x=15+i*155;return `<path d="M${x} 28h138v75h-138z" fill="#e7dabe" stroke="#8a7654" stroke-width="1.4"/><text x="${x+69}" y="54" text-anchor="middle" font-size="15">泊位${i+1}</text><path d="M${x+12} 72 ${v===0?'q55 -35 112 0':v===1?'h28v-20h28v20h28v-20h28':v===2?'l112 -20':'h32v-22h48v22h32'}" fill="none" stroke="#57452f" stroke-width="3.4"/>`}).join('')+
+  p.order.map((v,i)=>`<g transform="translate(${25+i*155},145)"><path d="M0 25Q55 -15 110 25L100 95H10Z" fill="url(#p01boat)" stroke="#5f4a2e" stroke-width="1.5"/><path d="M15 75 ${v===0?'q40 -30 80 0':v===1?'h20v-15h20v15h20v-15h20':v===2?'l80 -20':'h20v-18h40v18h20'}" fill="none" stroke="#3f301d" stroke-width="3.2"/><text x="55" y="124" text-anchor="middle" font-size="15">${labels[v]}</text></g>`).join(''));
  body+='<div class="piece-controls">'+p.order.map((v,i)=>`<div><b>${i+1} · ${labels[v]}</b>${b('←','move',`data-id="${id}" data-i="${i}" data-dir="-1" aria-label="${labels[v]}向左" ${i===0?'disabled':''}`)}${b('→','move',`data-id="${id}" data-i="${i}" data-dir="1" aria-label="${labels[v]}向右" ${i===3?'disabled':''}`)}</div>`).join('')+'</div>'+b('核对泊位','check',`data-id="${id}"`);
 }
 if(id==='P02'){
- const marks='<path d="M80 45h16v16H80zM492 42h16v16h-16zM100 240h16v16h-16z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M88 40v26m-13 -13h26M500 37v26m-13 -13h26M108 235v26m-13 -13h26" stroke="currentColor"/><text x="65" y="30">柱 A</text><text x="475" y="25">柱 B</text><text x="50" y="280">墙角 C</text>';
- body='<p>三张附图的柱位与墙角应重合。滑动透明层，直到三处基准相合，再看斜线与门洞的关系。</p>'+svg(`<defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#98664f"/></pattern></defs><g fill="#4b5652">${marks}</g><path d="M150 70h220v75m0 45v40H150zM370 190h180v40H370M370 145h180v-75H370" fill="none" stroke="#4c5350" stroke-width="7"/><text x="210" y="130">书房</text><text x="420" y="218">服务走廊</text><text x="420" y="100">洗衣间</text><g transform="translate(${p.offset[0]-15},${p.offset[1]+10})" fill="#a87550" opacity=".7">${marks}<path d="M560 70h45v170h-45z" fill="url(#hatch)" stroke="#98664f"/><text x="550" y="275" text-anchor="middle">室外脚手架</text></g><g transform="translate(${p.offset[2]+20},${p.offset[3]-25})" fill="#2c7284" opacity=".7">${marks}<path d="M370 145v45q45 0 45 -45z" fill="none" stroke="#2c7284" stroke-width="3"/><text x="410" y="168">侧门</text></g>`);
+ const markSym='<path d="M80 45h16v16H80zM492 42h16v16h-16zM100 240h16v16h-16z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M88 40v26m-13 -13h26M500 37v26m-13 -13h26M108 235v26m-13 -13h26" stroke="currentColor"/>';
+ const marks=markSym+'<text x="65" y="30">柱 A</text><text x="475" y="25">柱 B</text><text x="50" y="280">墙角 C</text>';
+ body='<p>三张附图的柱位与墙角应重合。滑动透明层，直到三处基准相合，再看斜线与门洞的关系。</p>'+svg(
+  '<defs>'+
+  '<pattern id="p02bp" patternUnits="userSpaceOnUse" width="300" height="300"><image href="assets/tex_blueprint.webp" width="300" height="300"/></pattern>'+
+  '<pattern id="p02trace" patternUnits="userSpaceOnUse" width="140" height="140"><image href="assets/tex_tracing.webp" width="140" height="140"/></pattern>'+
+  '</defs>'+
+  '<rect x="0" y="0" width="640" height="300" fill="url(#p02bp)"/>'+
+  '<g fill="#dfe6e8">'+marks+'</g>'+
+  '<path d="M150 70h220v75m0 45v40H150zM370 190h180v40H370M370 145h180v-75H370" fill="none" stroke="#d7dee0" stroke-width="6" opacity=".85"/><text x="210" y="130" fill="#eef3f4">书房</text><text x="420" y="218" fill="#eef3f4">服务走廊</text><text x="420" y="100" fill="#eef3f4">洗衣间</text>'+
+  `<g transform="translate(${p.offset[0]-15},${p.offset[1]+10})" opacity=".78"><g fill="#c46a4a">${markSym}</g><path d="M560 70h45v170h-45z" fill="url(#p02trace)" stroke="#b06a48" stroke-width="1.5"/><text x="550" y="275" text-anchor="middle" fill="#7a4a36">室外脚手架</text></g>`+
+  `<g transform="translate(${p.offset[2]+20},${p.offset[3]-25})" opacity=".8"><g fill="#3fa5b5">${markSym}</g><path d="M370 145v45q45 0 45 -45z" fill="url(#p02trace)" stroke="#2f8fa0" stroke-width="2"/><text x="410" y="168" fill="#1f6f80">侧门</text></g>`);
  body+='<div class="layer-controls">'+['脚手架层','门锁层'].map((v,i)=>`<fieldset><legend>${v}</legend>${[0,1].map((a)=>`<label>${a?'垂直':'水平'}偏移 <output>${p.offset[i*2+a]}</output><input type="range" min="-60" max="60" step="5" value="${p.offset[i*2+a]}" data-puzzle="${id}" data-slot="${i*2+a}" aria-label="${v}${a?'垂直':'水平'}偏移"></label>`).join('')}</fieldset>`).join('')+'</div><label>对齐后仍可通行的是<select id="door-answer"><option value="">请选择</option><option value="outside" '+(p.doorAnswer==='outside'?'selected':'')+'>室外东侧通道</option><option value="side" '+(p.doorAnswer==='side'||p.solved?'selected':'')+'>书房侧门至服务走廊</option><option value="none" '+(p.doorAnswer==='none'?'selected':'')+'>两处都封闭</option></select></label>'+b('核对范围','check',`data-id="${id}"`);
 }
 if(id==='P03'){
- body='<p>每片只有字样的一部分。按四角的圆、三角、方框、十字旋转透明片，让断笔接合；片子叠在一起才看得清船名。</p>'+svg(`<rect x="55" y="40" width="530" height="210" fill="#ece5d6" stroke="#aa9b80"/>`+p.turns.map((r,i)=>`<defs><clipPath id="strip-${i}">${Array.from({length:30},(_,n)=>`<rect x="75" y="${78+n*4+i}" width="500" height="1.2"/>`).join('')}</clipPath></defs><g transform="rotate(${r*90},320,150)" opacity=".85"><circle cx="70" cy="55" r="6" fill="#5e5c4c"/><path d="M565 48l8 14h-16z" fill="#5e5c4c"/><rect x="563" y="228" width="12" height="12" fill="none" stroke="#5e5c4c"/><path d="M65 234h15m-7 -7v14" stroke="#5e5c4c"/><g clip-path="url(#strip-${i})"><text x="92" y="170" class="letter-fragment" font-family="Georgia" textLength="455" lengthAdjust="spacingAndGlyphs">TIDELARK</text></g></g>`).join(''))+'<div class="piece-controls">'+p.turns.map((r,i)=>b(`透明片${i+1} · ${r*90}° ↻`,'rotate',`data-id="${id}" data-i="${i}"`)).join('')+'</div>'+b('叠合查看','check',`data-id="${id}"`);
+ body='<p>每片只有字样的一部分。按四角的圆、三角、方框、十字旋转透明片，让断笔接合；片子叠在一起才看得清船名。</p>'+svg(
+  '<defs>'+
+  '<pattern id="p03box" patternUnits="userSpaceOnUse" width="200" height="200"><image href="assets/tex_paper.webp" width="200" height="200"/></pattern>'+
+  '<pattern id="p03film" patternUnits="userSpaceOnUse" width="150" height="150"><image href="assets/tex_tracing.webp" width="150" height="150"/></pattern>'+
+  '</defs>'+
+  '<rect x="0" y="0" width="640" height="300" fill="url(#p03box)"/>'+
+  '<rect x="55" y="40" width="530" height="210" fill="#f3ead8" stroke="#a99a7c" stroke-width="1.4"/>'+
+  p.turns.map((r,i)=>`<defs><clipPath id="strip-${i}">${Array.from({length:30},(_,n)=>`<rect x="75" y="${78+n*4+i}" width="500" height="1.2"/>`).join('')}</clipPath></defs><g transform="rotate(${r*90},320,150)" opacity=".9"><circle cx="70" cy="55" r="6" fill="#5e5240"/><path d="M565 48l8 14h-16z" fill="#5e5240"/><rect x="563" y="228" width="12" height="12" fill="none" stroke="#5e5240"/><path d="M65 234h15m-7 -7v14" stroke="#5e5240"/><rect x="72" y="60" width="496" height="170" fill="url(#p03film)" opacity=".55"/><g clip-path="url(#strip-${i})"><text x="92" y="170" class="letter-fragment" font-family="Georgia" textLength="455" lengthAdjust="spacingAndGlyphs">TIDELARK</text></g></g>`).join(''));
+ body+='<div class="piece-controls">'+p.turns.map((r,i)=>b(`透明片${i+1} · ${r*90}° ↻`,'rotate',`data-id="${id}" data-i="${i}"`)).join('')+'</div>'+b('叠合查看','check',`data-id="${id}"`);
 }
 if(id==='P04'){
- body='<p>让两道木纹跨过接缝连续，边缘榫头也应落入固定外框。此模型展示同类书桌的结构，不能代替现场检查。</p>'+svg('<rect x="98" y="23" width="404" height="239" fill="none" stroke="#4e5945" stroke-width="4"/><path d="M80 25H98M80 262H98M502 25H520M502 262H520" stroke="#4e5945" stroke-width="3"/>'+p.shift.map((x,i)=>`<g transform="translate(${x-targets.P04[i]},${i*47})"><path d="M100 25h400v47h-400z" fill="${i%2?'#b99a6c':'#cdb38a'}" stroke="#6c573f"/><path d="M${185+i*12} 25l12 47M${430-i*18} 25l-18 47" stroke="#6a553d" stroke-width="3"/><path d="M100 38h-12v15h12M500 38h12v15h-12" fill="none" stroke="#6c573f"/><path d="M110 59Q200 52 270 60T490 59" fill="none" stroke="#9a7f55"/><text x="125" y="52">${i+1}</text></g>`).join(''))+'<div class="wood-controls">'+p.shift.map((v,i)=>`<label>木片${i+1}<input type="range" min="-60" max="60" step="10" value="${v}" data-puzzle="${id}" data-slot="${i}" aria-label="木片${i+1}位移"><output>${v}</output></label>`).join('')+'</div>'+(p.solved?'<div class="released-plate"><span>后沿卡榫已释放</span><i></i><p>夹板能够向后抽出，供检查抽屉下方。</p></div>':'')+b('核对结构','check',`data-id="${id}"`);
+ body='<p>让两道木纹跨过接缝连续，边缘榫头也应落入固定外框。此模型展示同类书桌的结构，不能代替现场检查。</p>'+svg(
+  '<defs>'+
+  '<pattern id="p04frame" patternUnits="userSpaceOnUse" width="150" height="150"><image href="assets/tex_wood.webp" width="150" height="150"/></pattern>'+
+  '<pattern id="p04plank" patternUnits="userSpaceOnUse" width="180" height="120"><image href="assets/tex_wood.webp" width="180" height="120"/></pattern>'+
+  '</defs>'+
+  '<rect x="0" y="0" width="640" height="300" fill="url(#p04frame)"/>'+
+  '<rect x="78" y="20" width="446" height="244" fill="#4a3826" opacity=".34"/>'+
+  '<rect x="98" y="23" width="404" height="239" fill="none" stroke="#6b5638" stroke-width="3"/><path d="M80 25H98M80 262H98M502 25H520M502 262H520" stroke="#6b5638" stroke-width="2.4"/>'+
+  p.shift.map((x,i)=>`<g transform="translate(${x-targets.P04[i]},${i*47})"><path d="M100 25h400v47h-400z" fill="url(#p04plank)" stroke="#6c573f" stroke-width="1.3"/><path d="M${185+i*12} 25l12 47M${430-i*18} 25l-18 47" stroke="#5a4630" stroke-width="2.6"/><path d="M100 38h-12v15h12M500 38h12v15h12" fill="none" stroke="#6c573f"/><path d="M110 59Q200 52 270 60T490 59" fill="none" stroke="#8a7048" stroke-width="2"/><text x="125" y="52" font-size="15">${i+1}</text></g>`).join(''));
+ body+='<div class="wood-controls">'+p.shift.map((v,i)=>`<label>木片${i+1}<input type="range" min="-60" max="60" step="10" value="${v}" data-puzzle="${id}" data-slot="${i}" aria-label="木片${i+1}位移"><output>${v}</output></label>`).join('')+'</div>'+(p.solved?'<div class="released-plate"><span>后沿卡榫已释放</span><i></i><p>夹板能够向后抽出，供检查抽屉下方。</p></div>':'')+b('核对结构','check',`data-id="${id}"`);
 }
 if(id==='P05'){
  const photos={4:'manor',5:'garden',6:'dining',7:'study',8:'front_hall',9:'bedroom'};
