@@ -3,8 +3,7 @@ window.GH_DATA={
   "sites": {
     "manor": {
       "name": "阿什顿庄园",
-      "en": "ASHTON HOUSE",
-      "tag": "灰鹭湾 · 住宿与私人宴会",
+      "tag": "住宿与私人宴会",
       "image": "manor",
       "author": "庄园接待处",
       "cats": [
@@ -16,7 +15,6 @@ window.GH_DATA={
     },
     "gazette": {
       "name": "灰鹭湾纪事报",
-      "en": "THE BAY GAZETTE",
       "tag": "地方新闻　商业　文化　读者来信",
       "image": "harbour",
       "author": "罗丝·芬奇",
@@ -29,7 +27,6 @@ window.GH_DATA={
     },
     "forum": {
       "name": "湾边留言板",
-      "en": "BAY COMMUNITY",
       "tag": "邻里帮忙的地方，来时记得打声招呼",
       "image": "harbour",
       "author": "湾边居民",
@@ -42,7 +39,6 @@ window.GH_DATA={
     },
     "ward": {
       "name": "沃德维修服务",
-      "en": "ELLIS WARD",
       "tag": "木作 · 门窗 · 小型修缮",
       "image": "workshop",
       "author": "埃利斯·沃德",
@@ -55,7 +51,6 @@ window.GH_DATA={
     },
     "lucy": {
       "name": "露西的照片与日记",
-      "en": "LUCY MOORE",
       "tag": "大部分照片在海边拍，偶尔也离开这里",
       "image": "boat",
       "author": "露西·摩尔",
@@ -68,7 +63,6 @@ window.GH_DATA={
     },
     "collins": {
       "name": "柯林斯物业事务",
-      "en": "COLLINS PROPERTY",
       "tag": "物业代理与交接事务",
       "image": "manor",
       "author": "柯林斯事务处",
@@ -81,7 +75,6 @@ window.GH_DATA={
     },
     "society": {
       "name": "海湾航船与历史协会",
-      "en": "GREY HERON SOCIETY",
       "tag": "收藏、修复，以及住在这里的人",
       "image": "boat",
       "author": "协会资料组",
@@ -566,7 +559,7 @@ window.GH_DATA={
       "date": "2004年4月19日",
       "links": [
         "collections",
-        "old-garden"
+        "garden"
       ],
       "image": "manor",
       "documentType": "visitor"
@@ -579,7 +572,7 @@ window.GH_DATA={
       "body": [
         "十月十八日之后的订单正在核对中。输入确认信上的订单号和预订姓名，可查当前处理状态；订单号例如 A-204，字母大小写不影响查找。",
         "预订姓名与订单号需同时相符。若确认信找不到了，可先给接待处留话，写明预定入住日期与房型，暂时不必提供银行资料。",
-        "柜台核对用示例：A-204，Bennett。其他订单按确认信填写。"
+        "柜台核对用示例：A-204，贝内特。其他订单按确认信填写。"
       ],
       "author": "庄园接待处",
       "date": "2004年10月21日",
@@ -1019,7 +1012,7 @@ window.GH_DATA={
       "cat": "摄影",
       "body": [
         "预览图用来选片，正式文件会按用途另外做。写信时告诉我放哪里、做多大，横幅最好在拍摄前说，我会把需要的空位留出来。",
-        "网页上署名“露西·摩尔”并连回这里即可。印刷、转给别的商家或另作广告要先商量，我靠这些小单子付房租，照片突然出现在陌生地方，真会有点慌。"
+        "页面上署名“露西·摩尔”并连回这里即可。印刷、转给别的商家或另作广告要先商量，我靠这些小单子付房租，照片突然出现在陌生地方，真会有点慌。"
       ],
       "author": "露西·摩尔",
       "date": "2004年7月8日",

@@ -1,4 +1,6 @@
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = [System.IO.Path]::GetFullPath($root)
+$rootBoundary = $root.TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
 $prefix = 'http://localhost:8765/'
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add($prefix)
@@ -23,8 +25,12 @@ try {
     $ctx = $listener.GetContext()
     $rel = [System.Uri]::UnescapeDataString($ctx.Request.Url.LocalPath.TrimStart('/'))
     if ([string]::IsNullOrEmpty($rel)) { $rel = 'index.html' }
-    $path = [System.IO.Path]::GetFullPath((Join-Path $root $rel))
-    if (-not $path.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $path -PathType Leaf)) {
+    try { $path = [System.IO.Path]::GetFullPath((Join-Path $root $rel)) } catch {
+      $ctx.Response.StatusCode = 400
+      $ctx.Response.Close()
+      continue
+    }
+    if (-not $path.StartsWith($rootBoundary, [System.StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $path -PathType Leaf)) {
       $ctx.Response.StatusCode = 404
       $msg = [System.Text.Encoding]::UTF8.GetBytes('404 Not Found')
       $ctx.Response.OutputStream.Write($msg, 0, $msg.Length)

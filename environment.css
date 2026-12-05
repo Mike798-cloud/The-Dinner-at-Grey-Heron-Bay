@@ -1,0 +1,8 @@
+body.printed{background-color:#806346;background-image:var(--environment);background-position:0 0;background-size:auto;background-repeat:repeat;}
+.environment-light{background:linear-gradient(125deg,#fff5cc0a,transparent 45%,#52321c09);}
+.printed.cover{background-color:#514333;background-image:var(--environment);background-position:0 0;background-size:auto;background-repeat:repeat;}
+body.printed,body.printed.cover{background-size:cover;background-repeat:no-repeat;}
+body.printed,body.printed.cover{background-image:var(--environment);background-size:auto;background-repeat:repeat;background-attachment:fixed;}
+.printed[data-stage=board] .desk-sheet{background-image:var(--environment);}
+@media (max-width:640px){body.printed,body.printed.cover{background-attachment:scroll;}
+}
