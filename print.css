@@ -169,7 +169,7 @@ body.printed{--paper:#e9dfc7;--paper-2:#ded1b4;--ink:#403629;--ink-strong:#2f291
 .printed .tool-heading{border:0;border-bottom:3px double var(--line-strong);padding:0 0 25px;margin:0 0 30px;}
 .printed .tool-heading h1{font-size:34px;}
 .printed .tool-heading nav{gap:22px;}
-.printed[data-stage=board] .desk-sheet{border:13px ridge #715333;padding:25px 30px;}
+.printed[data-stage=board] .desk-sheet{border:13px solid var(--wood-dark);padding:25px 30px;}
 .printed[data-stage=board] .desk-sheet:before,.printed[data-stage=board] .desk-sheet:after{display:none;}
 .printed[data-stage=board]{--ink:#32271c;--ink-strong:#2f251b;--muted:#4e3d29;--brand:#4a3023;--line-strong:#6f5133;}
 .printed[data-stage=board] .tool-heading{border:0;}

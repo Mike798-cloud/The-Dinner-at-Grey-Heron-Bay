@@ -32,7 +32,12 @@ try {
     }
     if (-not $path.StartsWith($rootBoundary, [System.StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $path -PathType Leaf)) {
       $ctx.Response.StatusCode = 404
-      $msg = [System.Text.Encoding]::UTF8.GetBytes('404 Not Found')
+      $notFound = Join-Path $root '404.html'
+      if (Test-Path $notFound -PathType Leaf) {
+        $ctx.Response.ContentType = 'text/html; charset=utf-8'
+        $msg = [System.IO.File]::ReadAllBytes($notFound)
+      } else { $msg = [System.Text.Encoding]::UTF8.GetBytes('404 Not Found') }
+      $ctx.Response.ContentLength64 = $msg.Length
       $ctx.Response.OutputStream.Write($msg, 0, $msg.Length)
       $ctx.Response.Close()
       continue
