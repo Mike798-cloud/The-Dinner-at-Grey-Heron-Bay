@@ -1,6 +1,8 @@
 """Loopback-only static game server with paper 404 and root containment."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import sys
+import webbrowser
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
@@ -38,6 +40,8 @@ class GameHandler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     try:
         with ThreadingHTTPServer(('127.0.0.1', 8765), GameHandler) as server:
+            if '--no-browser' not in sys.argv:
+                webbrowser.open('http://localhost:8765/index.html')
             server.serve_forever()
     except KeyboardInterrupt:
         pass
